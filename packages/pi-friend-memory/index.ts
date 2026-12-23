@@ -22,9 +22,11 @@ import {
 } from "./src/debug/log.ts";
 import {
   DEFAULT_MEMORY_TOOL_PREFIX,
+  defaultLivedInjectionConfig,
   defaultRagInjectionConfig,
   defaultRecencyInjectionConfig,
   loadMemoryConfig,
+  type LivedInjectionConfig,
   type RecencyInjectionConfig,
 } from "./src/memory/config.ts";
 import {
@@ -117,6 +119,7 @@ export default async function registerPiFriend(
   const ragSessions = new Map<string, RagSessionState>();
   let injectionConfig = defaultRagInjectionConfig();
   let recencyConfig: RecencyInjectionConfig = defaultRecencyInjectionConfig();
+  let livedConfig: LivedInjectionConfig = defaultLivedInjectionConfig();
   let queryPrefixes: readonly QueryPrefix[] = [];
   // The last injection this session produced, for the memory_last_rag tool.
   let lastRetrieval:
@@ -418,6 +421,7 @@ export default async function registerPiFriend(
       await reportMigrations(repository.store, ctx);
       injectionConfig = repository.store.config.injection;
       recencyConfig = repository.store.config.recencyInjection;
+      livedConfig = repository.store.config.livedInjection;
       queryPrefixes = compileQueryPrefixes(
         repository.store.config.queryPrefixes.patterns,
       );
@@ -512,7 +516,7 @@ export default async function registerPiFriend(
   pi.on("context", async (event, ctx) => {
     if (
       !memoryService ||
-      (!injectionConfig.enabled && !recencyConfig.enabled)
+      (!injectionConfig.enabled && !recencyConfig.enabled && !livedConfig.enabled)
     ) {
       debugRag("skipped", {
         hasService: memoryService !== undefined,
@@ -544,6 +548,7 @@ export default async function registerPiFriend(
           recencyConfig,
           {
             reportError: (label, error) => logError(label, error),
+            livedInjection: livedConfig,
           },
         )
           .then((rag) => {
