@@ -359,7 +359,7 @@ export function registerMemoryTools(
       }),
       type: StringEnum(ADDABLE_MEMORY_TYPES, {
         description:
-          "Semantic category for the memory. Use `experience` for a moment you were there for: write it from inside, as a scene, with what it was like.",
+          "Semantic category for the memory. Use `experience` for a moment you were there for: write it from inside as a scene — who was there, what happened, what it meant, what it changed in you, how it felt.",
       }),
       speaker: Type.Array(
         Type.Object({

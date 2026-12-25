@@ -391,8 +391,8 @@ one, `created` otherwise). No per-entry explanation: the date is the
 explanation, and the eligibility rule and score are in `/memory-last-rag`.
 
 Lately answers *what have I been there for*. Its members are nodes of type
-`experience` — moments written by hand from the inside, with what it was like
-and what it left open — and it takes them by date alone, as the union of the
+`experience` — moments written by hand from the inside: who was there, what
+happened, what it meant, what it changed, how it felt, and what it left open — and it takes them by date alone, as the union of the
 age window and the newest N that recency uses. No query takes part: an
 experience arrives because it happened, not because the message resembles it.
 The budget is spent newest-first so a tight cap keeps the latest moments, and
